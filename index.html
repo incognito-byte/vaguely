@@ -8,86 +8,23 @@
 <meta name="theme-color" content="#c9d8f0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142a5c'/%3E%3Cpath d='M9 10l7 13 7-13' fill='none' stroke='%23c9d8f0' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
-  font-weight: 200 800;
-  font-display: swap;
-}
-:root { --fog: #c9d8f0; --ink: #142a5c; }
-* { box-sizing: border-box; margin: 0; }
-body {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  padding: 2rem 1.25rem;
-  overflow-x: hidden;
-  background: var(--fog);
-  color: var(--ink);
-  font-family: "Bricolage Grotesque", system-ui, sans-serif;
-  text-align: center;
-}
-/* The name starts out of focus and is sharp by the last letter. */
-h1 {
-  font-size: clamp(4.75rem, 23vw, 19rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.045em;
-}
-h1 span { display: inline-block; filter: blur(calc(var(--b) * 1em)); }
-p {
-  margin-top: 1.5rem;
-  font-size: clamp(1.25rem, 2.6vw, 2rem);
-  font-weight: 500;
-}
-.download {
-  margin-top: 2.5rem;
-  padding: 1rem 2.25rem;
-  border-radius: 0.75rem;
-  background: var(--ink);
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.download:hover { background: #21418a; }
-.download:active { transform: translateY(1px); }
-.download:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
-ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1.75rem;
-  margin-top: 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-li a { display: inline-block; padding: 0.5rem 0; color: inherit; font-weight: 500; text-underline-offset: 0.2em; }
-li a:hover { text-decoration-thickness: 2px; }
-li a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
-@media (prefers-reduced-motion: no-preference) {
-  .download { transition: background 0.15s; }
-  h1 span { animation: focus 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-  @keyframes focus { from { filter: blur(0.16em); } }
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<main style="display: contents">
+<body class="home">
+<main>
   <h1 aria-label="vaguely"><span aria-hidden="true" style="--b:.06">v</span><span aria-hidden="true" style="--b:.045">a</span><span aria-hidden="true" style="--b:.032">g</span><span aria-hidden="true" style="--b:.02">u</span><span aria-hidden="true" style="--b:.01">e</span><span aria-hidden="true" style="--b:0">l</span><span aria-hidden="true" style="--b:0">y</span></h1>
-  <p>Find any file you need</p>
+  <p class="tagline">Find any file you need</p>
   <!-- The main button points at the visitor's own build when it can be detected.
        To host the files elsewhere, change the links below. -->
   <a class="download" id="download" href="https://github.com/incognito-byte/vaguely/releases/latest">Download</a>
-  <ul>
+  <ul class="builds">
     <li><a id="win-x64" href="https://github.com/incognito-byte/vaguely/releases/latest/download/vaguely-windows-x64.exe">Windows (Intel 64-bit)</a></li>
     <li><a id="win-arm64" href="https://github.com/incognito-byte/vaguely/releases/latest/download/vaguely-windows-arm64.exe">Windows (ARM64)</a></li>
     <li><a id="mac-arm64" href="https://github.com/incognito-byte/vaguely/releases/latest/download/vaguely-mac-arm64.dmg">Mac (Apple silicon)</a></li>
   </ul>
+  <p class="terms">Pre-release software. By downloading, you agree to the <a href="license.html">license</a>.</p>
 </main>
+<footer><a href="license.html">License</a><a href="privacy.html">Privacy</a></footer>
 <script>
 (async () => {
   const button = document.getElementById("download");
